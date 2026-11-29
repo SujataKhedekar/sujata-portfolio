@@ -24,17 +24,24 @@ export default function Interactions() {
       const duration = parseFloat(el.getAttribute("data-duration") || "0.7");
       if (reduceMotion) {
         el.style.opacity = "1";
+        el.style.filter = "none";
         return;
       }
+      const startTransform = `translate(${x}px, ${y}px) scale(0.985)`;
       el.style.opacity = "0";
-      el.style.transform = `translate(${x}px, ${y}px)`;
+      el.style.filter = "blur(6px)";
+      el.style.transform = startTransform;
       const stop = inView(
         el,
         () => {
           animate(
             el,
-            { opacity: [0, 1], transform: [`translate(${x}px, ${y}px)`, "translate(0px, 0px)"] },
-            { duration, delay, easing: [0.25, 0.1, 0.25, 1] }
+            {
+              opacity: [0, 1],
+              filter: ["blur(6px)", "blur(0px)"],
+              transform: [startTransform, "translate(0px, 0px) scale(1)"],
+            },
+            { duration: Math.max(duration, 0.8), delay, easing: [0.16, 1, 0.3, 1] }
           );
         },
         { amount: 0.1 }
@@ -46,9 +53,10 @@ export default function Interactions() {
     const magnetWrapper = document.getElementById("magnet-wrapper");
     if (magnetWrapper && finePointer) {
       const magnetItem = magnetWrapper.querySelector(".hero-portrait");
-      const padding = 150,
-        strength = 3;
+      const padding = 220,
+        strength = 1.8;
       const onMove = (e) => {
+        if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
         const rect = magnetWrapper.getBoundingClientRect();
         const cx = rect.left + rect.width / 2,
           cy = rect.top + rect.height / 2;
@@ -62,26 +70,57 @@ export default function Interactions() {
           magnetItem.style.transform = "translate3d(0,0,0)";
         }
       };
-      onWin("mousemove", onMove);
+      onWin("pointermove", onMove, { passive: true });
     }
 
-    /* 4. About char-reveal text */
+    /* 4. About word-by-word incoming reveal, driven by scroll progress through the section */
     const animatedText = document.getElementById("animated-text");
-    if (animatedText && !reduceMotion) {
+    if (animatedText) {
       const chars = animatedText.querySelectorAll(".char-reveal");
-      const stop = scroll(
-        (progress) => {
-          chars.forEach((char, i) => {
-            const start = i / chars.length;
-            const end = (i + 1) / chars.length;
-            let p = (progress - start) / (end - start);
-            p = Math.max(0, Math.min(1, p));
-            char.style.opacity = 0.55 + p * 0.45;
-          });
-        },
-        { target: animatedText, offset: ["start 0.9", "end 0.6"] }
-      );
-      cleanups.push(stop);
+      if (reduceMotion) {
+        chars.forEach((char) => {
+          char.style.opacity = "1";
+          char.style.transform = "translateY(0)";
+        });
+      } else {
+        const stop = scroll(
+          (progress) => {
+            chars.forEach((char, i) => {
+              const start = i / chars.length;
+              const end = (i + 1) / chars.length;
+              let p = (progress - start) / (end - start);
+              p = Math.max(0, Math.min(1, p));
+              char.style.opacity = p;
+              char.style.transform = `translateY(${(1 - p) * 0.4}em)`;
+            });
+          },
+          { target: animatedText, offset: ["start 0.95", "end 0.55"] }
+        );
+        cleanups.push(stop);
+      }
+    }
+
+    /* About section: gentle scroll parallax on the featured project and notes. */
+    if (!reduceMotion) {
+      document.querySelectorAll("[data-scroll-parallax]").forEach((el) => {
+        const distance = parseFloat(el.dataset.scrollParallax || "24");
+        const rotation = el.classList.contains("about-feature__note--left")
+          ? " rotate(-5deg)"
+          : el.classList.contains("about-feature__note--right")
+            ? " rotate(4deg)"
+            : "";
+        const movingLayer = el.classList.contains("about-feature__image")
+          ? el.querySelector("img") || el
+          : el;
+        const stop = scroll(
+          (progress) => {
+            const y = (0.5 - progress) * distance;
+            movingLayer.style.transform = `translate3d(0, ${y}px, 0)${movingLayer === el ? rotation : " scale(1.12)"}`;
+          },
+          { target: el, offset: ["start end", "end start"] }
+        );
+        cleanups.push(stop);
+      });
     }
 
     /* 5. Projects sticky stack */
@@ -184,7 +223,15 @@ export default function Interactions() {
     const backToTopBtn = document.getElementById("back-to-top");
     if (backToTopBtn) {
       const onClick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+      const aboutSection = document.getElementById("about");
+      const updateVisibility = () => {
+        const shouldShow = aboutSection && aboutSection.getBoundingClientRect().bottom <= 0;
+        backToTopBtn.classList.toggle("is-visible", Boolean(shouldShow));
+      };
       backToTopBtn.addEventListener("click", onClick);
+      onWin("scroll", updateVisibility, { passive: true });
+      onWin("resize", updateVisibility);
+      updateVisibility();
       cleanups.push(() => backToTopBtn.removeEventListener("click", onClick));
     }
 
@@ -288,7 +335,7 @@ export default function Interactions() {
       document.querySelectorAll("[data-tilt]").forEach((el) => {
         const accent = el.dataset.accent;
         if (accent) el.style.setProperty("--accent", accent);
-        const max = 7;
+        const max = parseFloat(el.dataset.tilt) || 7;
         const onMove = (e) => {
           const r = el.getBoundingClientRect();
           const px = (e.clientX - r.left) / r.width;

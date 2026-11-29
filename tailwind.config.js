@@ -6,27 +6,20 @@ module.exports = {
   ],
   // Project accent colors are applied via dynamic class names (text-${color}),
   // so Tailwind's scanner can't see them — list them explicitly.
-  safelist: ["text-green", "text-red", "text-orange", "text-coral"],
+  safelist: ["text-sky", "text-bluegreen", "text-amber", "text-orange"],
   theme: {
     extend: {
       colors: {
-        background: "#0C0C0C",
-        foreground: "#D7E2EA",
-        sky: "#8ECAE6",
-        bluegreen: "#219EBC",
-        deepspace: "#023047",
-        amber: "#FFB703",
-        orange: "#FB8500",
-        red: "#EA5252",
-        green: "#5B7E3C",
-        cream: "#FBF4EA",
-        plum: "#3B2A35",
-        coral: "#FF6B5E",
-        peach: "#F4D9C6",
+        // Five-color brand palette (+ neutral near-black background).
+        background: "#172421",
+        sky: "#F7F4ED",
+        bluegreen: "#93B7A2",
+        deepspace: "#172421",
+        amber: "#F4D35E",
+        orange: "#F26B4F",
       },
       fontFamily: {
-        sans: ["Kanit", "sans-serif"],
-        serif: ['"Instrument Serif"', "serif"],
+        sans: ["var(--font-sans)", "sans-serif"],
       },
     },
   },

@@ -20,15 +20,15 @@ export default function Archive() {
               Project Directory
             </p>
             <h2
-              className="text-deepspace font-black uppercase text-[clamp(2.5rem,5vw,70px)] leading-tight max-w-4xl"
+              className="text-deepspace font-black text-[clamp(2.5rem,5vw,70px)] leading-tight max-w-4xl"
               data-fade="true"
               data-y="20"
             >
-              A Journey Through{" "}
-              <span className="font-serif italic font-normal lowercase normal-case">40+ digital builds</span>
+              A journey through{" "}
+              <span className="italic font-normal lowercase normal-case">40+ digital builds</span>
             </h2>
           </div>
-          <div className="hidden md:flex flex-col items-end text-right">
+          <div className="hidden md:flex flex-col items-end text-right" data-fade="true" data-y="16" data-delay="0.12">
             <span className="text-deepspace/30 uppercase text-xs tracking-widest mb-1">Total Impact</span>
             <span className="text-orange font-black text-4xl">7+ INDUSTRIES</span>
           </div>

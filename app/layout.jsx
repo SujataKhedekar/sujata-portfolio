@@ -1,4 +1,14 @@
+import { Poppins } from "next/font/google";
 import "./globals.css";
+
+// Self-hosted & optimized by Next.js — no render-blocking request, no layout shift.
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  style: ["normal", "italic"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 export const metadata = {
   title: "Sujata Khedekar — Full Stack Developer",
@@ -12,21 +22,13 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0C0C0C",
+    themeColor: "#F7F4ED",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;0,700;0,900;1,500&family=Instrument+Serif:ital@0;1&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="bg-background text-foreground font-sans antialiased selection:bg-orange/30 selection:text-white">
+    <html lang="en" className={poppins.variable}>
+      <body className="bg-background text-sky font-sans antialiased selection:bg-orange/30 selection:text-white">
         {children}
       </body>
     </html>

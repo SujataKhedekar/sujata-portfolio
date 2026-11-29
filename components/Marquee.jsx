@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import Shot from "@/components/Shot";
 import { marqueeProjects } from "@/lib/data";
 
+const ACCENTS = ["#50C996", "#FF712F", "#E19AF4", "#87B7F7"];
+
 const mid = Math.ceil(marqueeProjects.length / 2);
 const rows = [marqueeProjects.slice(0, mid), marqueeProjects.slice(mid)];
 
@@ -131,7 +133,15 @@ function MarqueeTrack({ items, dir }) {
   const tripled = [...items, ...items, ...items];
 
   return (
-    <div className="marquee-track" ref={trackRef} data-marquee data-dir={dir}>
+    <div
+      className="marquee-track"
+      ref={trackRef}
+      data-marquee
+      data-dir={dir}
+      data-fade="true"
+      data-y="18"
+      data-delay={dir > 0 ? "0.08" : "0.18"}
+    >
       <div className="marquee-row flex w-max gap-4 will-change-transform" ref={rowRef}>
         {tripled.map(([url, label], i) => (
           <Shot
@@ -144,8 +154,11 @@ function MarqueeTrack({ items, dir }) {
             target="_blank"
             rel="noopener"
             data-no-drag-click=""
+            data-spotlight=""
+            data-accent={ACCENTS[i % ACCENTS.length]}
           >
             <span className="marquee-card__label">{label}</span>
+            <span className="marquee-card__visit">Visit site ↗</span>
           </Shot>
         ))}
       </div>
@@ -157,20 +170,21 @@ export default function Marquee() {
   return (
     <section
       id="marquee"
-      className="pt-12 sm:pt-28 md:pt-32 pb-14 sm:pb-36 overflow-hidden w-full bg-deepspace relative z-20 flex flex-col gap-4 sm:gap-5 border-y border-white/5"
+      className="pt-14 sm:pt-28 md:pt-32 pb-14 sm:pb-36 overflow-hidden w-full bg-[#F4D35E] relative z-30 -mt-10 sm:-mt-12 md:-mt-14 rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] flex flex-col gap-4 sm:gap-5 border-b border-white/5"
     >
       <div
-        className="px-5 sm:px-6 md:px-10 mb-2 flex items-center justify-between max-w-7xl mx-auto w-full"
+        className="marquee-heading-row px-5 sm:px-6 md:px-10 mb-2 max-w-7xl mx-auto w-full"
         data-fade="true"
         data-y="20"
       >
-        <span className="text-sky/80 font-bold uppercase tracking-[0.3em] text-[11px] sm:text-xs flex items-center gap-3">
-          <span className="w-8 h-px bg-sky/40" />
-          Shipped &amp; Live
-        </span>
-        <span className="text-sky/40 font-medium uppercase tracking-[0.25em] text-[10px] sm:text-xs hidden sm:block">
-          Drag to explore &nbsp;&larr;&rarr;
-        </span>
+        <div className="marquee-heading-copy">
+          <span className="marquee-eyebrow">Selected work</span>
+          <h2 className="marquee-heading-title">Out in the world</h2>
+        </div>
+        <div className="marquee-drag-hint" aria-label="Drag the project gallery to explore">
+          <span>Drag to explore</span>
+          <span className="marquee-drag-arrows" aria-hidden="true">← <i>→</i></span>
+        </div>
       </div>
       <MarqueeTrack items={rows[0]} dir={1} />
       <MarqueeTrack items={rows[1]} dir={-1} />

@@ -1,95 +1,112 @@
-import { ArrowRight, ArrowUp, Copy, Linkedin, Github, Twitter } from "lucide-react";
+import { Copy, Mail, Linkedin } from "lucide-react";
 import { EMAIL } from "@/lib/data";
+import NudgeFooterStage from "@/components/NudgeFooterStage";
+
+const SOCIALS = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/", icon: Linkedin },
+];
 
 export default function Footer() {
   return (
     <footer
       id="contact"
-      className="bg-white w-full px-5 sm:px-8 md:px-10 py-12 sm:py-16 md:py-24 relative z-40 border-t border-deepspace/10 flex flex-col"
+      className="relative z-40 -mt-10 sm:-mt-12 md:-mt-14 w-full overflow-hidden rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] bg-background pt-16 sm:pt-20 md:pt-24 pb-10 sm:pb-12 flex flex-col"
     >
-      <div className="max-w-6xl mx-auto w-full flex flex-col gap-10 sm:gap-12 md:gap-20">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-10">
-          <div className="flex flex-col gap-6" data-fade="true" data-y="20">
-            <div className="inline-flex items-center gap-3 self-start rounded-full border border-green/30 bg-green/5 px-4 py-2">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green" />
-              </span>
-              <span className="text-deepspace font-bold uppercase tracking-widest text-xs">Available for work</span>
-              <span className="text-deepspace/40 font-medium text-xs tabular-nums" id="local-time">
-                --:--:-- IST
-              </span>
-            </div>
-            <h2 className="text-deepspace font-black uppercase text-[clamp(2.5rem,8vw,100px)] leading-none max-w-2xl">
-              Let&apos;s <span className="font-serif italic font-normal lowercase normal-case">build</span> it
-            </h2>
-            <p className="text-deepspace/70 text-lg md:text-xl font-light">
-              Available for freelance opportunities and full-time roles.
-            </p>
-          </div>
+      {/* Ambient glow + grid backdrop */}
+      <div className="footer-aurora pointer-events-none absolute left-1/2 top-[38%] z-0 h-[55vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[90px]" />
+      <div className="footer-bg-grid pointer-events-none absolute inset-0 z-0" />
+
+      <div
+        className="relative z-20 mx-auto mt-8 sm:mt-10 flex w-full max-w-6xl flex-col items-center gap-7 sm:gap-9 px-5 sm:px-8 md:px-10 text-center"
+        data-fade="true"
+        data-y="20"
+      >
+        {/* <div className="inline-flex items-center gap-3 rounded-full border border-bluegreen/30 bg-bluegreen/5 px-4 py-2">
+          <span className="relative flex h-2.5 w-2.5">
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-bluegreen" />
+          </span>
+          <span className="font-bold uppercase tracking-widest text-xs text-white">Available for work</span>
+          <span className="font-medium text-xs tabular-nums text-white/40" id="local-time">
+            --:--:-- IST
+          </span>
+        </div> */}
+
+        <NudgeFooterStage />
+
+        <p className="max-w-7xl text-base md:text-lg font-light text-white/60">
+          Available for freelance opportunities and full-time roles.
+        </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-4">
           <a
             href={`mailto:${EMAIL}`}
             data-magnetic
-            className="group rounded-full bg-orange text-white font-bold uppercase tracking-widest px-8 md:px-10 py-4 hover:scale-105 transition-transform flex items-center gap-3 shadow-[0_0_30px_rgba(251,133,0,0.2)] mb-2"
-            data-fade="true"
-            data-y="20"
-            data-delay="0.2"
+            className="group rounded-full bg-orange text-white font-bold uppercase tracking-widest px-8 md:px-10 py-4 hover:scale-105 transition-transform flex items-center gap-3 shadow-[0_0_30px_rgba(251,133,0,0.3)]"
           >
             <span data-magnetic-text className="inline-flex items-center gap-3">
+              <Mail className="w-5 h-5" />
               Get In Touch
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </span>
           </a>
-        </div>
 
-        <div className="flex flex-col gap-4" data-fade="true" data-y="20">
-          <span className="text-deepspace/40 font-bold uppercase tracking-[0.3em] text-xs">Drop me a line</span>
           <button
             type="button"
             id="copy-email"
             data-email={EMAIL}
-            className="group flex items-center gap-4 text-left w-fit max-w-full"
+            data-magnetic
+            className="footer-glass-pill group flex items-center gap-3 rounded-full px-6 py-4 text-left"
           >
-            <span className="email-text text-deepspace font-black uppercase tracking-tight text-[clamp(1.4rem,5vw,3.5rem)] leading-none break-all transition-colors group-hover:text-orange">
-              {EMAIL}
-            </span>
-            <span className="copy-hint shrink-0 flex items-center gap-1.5 text-deepspace/50 font-bold uppercase tracking-widest text-xs border border-deepspace/15 rounded-full px-3 py-1.5 group-hover:border-orange group-hover:text-orange transition-colors">
-              <Copy className="w-3.5 h-3.5" />
-              <span className="copy-label">Copy</span>
+            <span data-magnetic-text className="inline-flex items-center gap-3">
+              <span className="email-text font-bold uppercase tracking-tight text-sm md:text-base text-white/80 transition-colors group-hover:text-white">
+                {EMAIL}
+              </span>
+              <span className="copy-hint shrink-0 flex items-center gap-1.5 text-white/50 font-bold uppercase tracking-widest text-[10px] border border-white/15 rounded-full px-3 py-1.5 transition-colors group-hover:border-orange group-hover:text-orange">
+                <Copy className="w-3.5 h-3.5" />
+                <span className="copy-label">Copy</span>
+              </span>
             </span>
           </button>
         </div>
 
-        <div className="w-full h-px bg-deepspace/10" />
-
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6 text-deepspace/50 text-sm font-medium tracking-wide">
-          <p>&copy; 2026 Sujata Khedekar. All Rights Reserved.</p>
-          <div className="flex items-center gap-6 sm:gap-8">
-            <a href="https://www.linkedin.com/" target="_blank" rel="noopener" className="footer-social">
-              <Linkedin className="w-4 h-4" />
-              LinkedIn
+        <div className="flex flex-wrap items-center justify-center gap-3 mt-2" data-fade="true" data-y="16" data-delay="0.1">
+          {SOCIALS.map(({ label, href, icon: Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener"
+              data-magnetic
+              className="footer-glass-pill flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-white/60"
+            >
+              <span data-magnetic-text className="flex items-center gap-2">
+                <Icon className="w-4 h-4" />
+                {label}
+              </span>
             </a>
-            <a href="https://github.com/SujataKhedekar" target="_blank" rel="noopener" className="footer-social">
-              <Github className="w-4 h-4" />
-              GitHub
-            </a>
-            <a href="https://twitter.com/" target="_blank" rel="noopener" className="footer-social">
-              <Twitter className="w-4 h-4" />
-              Twitter
-            </a>
-          </div>
-          <button
-            type="button"
-            id="back-to-top"
-            className="group flex items-center gap-2 text-deepspace font-bold uppercase tracking-widest text-xs hover:text-orange transition-colors"
-          >
-            Back to top
-            <span className="flex items-center justify-center w-8 h-8 rounded-full border border-deepspace/15 group-hover:border-orange group-hover:-translate-y-1 transition-all">
-              <ArrowUp className="w-4 h-4" />
-            </span>
-          </button>
+          ))}
         </div>
+
       </div>
+
+      <div
+        className="relative z-20 mt-16 sm:mt-20 flex w-full max-w-6xl mx-auto flex-col md:flex-row items-center justify-between gap-6 border-t border-white/10 px-5 sm:px-8 md:px-10 pt-8"
+        data-fade="true"
+        data-y="18"
+        data-delay="0.12"
+      >
+        <p className="order-2 md:order-1 text-xs font-medium tracking-wide text-white/40">
+          &copy; 2026 Sujata Khedekar. All Rights Reserved.
+        </p>
+
+        <div className="footer-glass-pill order-1 md:order-2 flex items-center gap-2 rounded-full px-6 py-3 cursor-default">
+          <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-white/50">Crafted with</span>
+          <span className="footer-heartbeat text-sm md:text-base text-orange">❤</span>
+          <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-white/50">by</span>
+          <span className="ml-1 text-xs md:text-sm font-black text-white">Sujata</span>
+        </div>
+
+      </div>
+
     </footer>
   );
 }
