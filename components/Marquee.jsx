@@ -2,9 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import Shot from "@/components/Shot";
+import { hostOf } from "@/lib/shot";
 import { marqueeProjects } from "@/lib/data";
 
-const ACCENTS = ["#50C996", "#FF712F", "#E19AF4", "#87B7F7"];
+const ACCENTS = ["#E9785B", "#E9785B", "#E9E0D4", "#E9E0D4"];
 
 const mid = Math.ceil(marqueeProjects.length / 2);
 const rows = [marqueeProjects.slice(0, mid), marqueeProjects.slice(mid)];
@@ -31,7 +32,17 @@ function MarqueeTrack({ items, dir }) {
       velocity = 0,
       lastX = 0,
       loopWidth = 0,
-      raf = 0;
+      raf = 0,
+      boost = 0,
+      lastScrollY = window.scrollY;
+
+    // Page scrolling briefly speeds the row up, then it settles back.
+    const onScroll = () => {
+      const delta = window.scrollY - lastScrollY;
+      lastScrollY = window.scrollY;
+      boost = Math.max(-14, Math.min(14, boost + delta * 0.08));
+    };
+    if (!reduceMotion) window.addEventListener("scroll", onScroll, { passive: true });
 
     const measure = () => {
       loopWidth = row.scrollWidth / 3;
@@ -53,6 +64,10 @@ function MarqueeTrack({ items, dir }) {
           offset += velocity;
           velocity *= 0.92;
         }
+      }
+      if (!dragging && Math.abs(boost) > 0.01) {
+        offset += Math.abs(boost) * 0.6 * dir;
+        boost *= 0.9;
       }
       wrap();
       row.style.transform = `translate3d(${offset}px,0,0)`;
@@ -115,6 +130,7 @@ function MarqueeTrack({ items, dir }) {
 
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("load", measure);
       window.removeEventListener("resize", measure);
       track.removeEventListener("mouseenter", onEnter);
@@ -143,11 +159,11 @@ function MarqueeTrack({ items, dir }) {
       data-delay={dir > 0 ? "0.08" : "0.18"}
     >
       <div className="marquee-row flex w-max gap-4 will-change-transform" ref={rowRef}>
-        {tripled.map(([url, label], i) => (
+        {tripled.map(([url, label, size = "md"], i) => (
           <Shot
             key={`${url}-${i}`}
             as="a"
-            className="marquee-card"
+            className={`marquee-card marquee-card--${size}`}
             site={url}
             alt={label}
             href={url}
@@ -157,6 +173,12 @@ function MarqueeTrack({ items, dir }) {
             data-spotlight=""
             data-accent={ACCENTS[i % ACCENTS.length]}
           >
+            <span className="marquee-card__bar" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <em>{hostOf(url)}</em>
+            </span>
             <span className="marquee-card__label">{label}</span>
             <span className="marquee-card__visit">Visit site ↗</span>
           </Shot>
@@ -170,24 +192,44 @@ export default function Marquee() {
   return (
     <section
       id="marquee"
-      className="pt-14 sm:pt-28 md:pt-32 pb-14 sm:pb-36 overflow-hidden w-full bg-[#F4D35E] relative z-30 -mt-10 sm:-mt-12 md:-mt-14 rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] flex flex-col gap-4 sm:gap-5 border-b border-white/5"
+      className="pt-14 sm:pt-28 md:pt-32 pb-14 sm:pb-36 overflow-hidden w-full relative z-30 -mt-10 sm:-mt-12 md:-mt-14 rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] border-b border-white/5"
     >
-      <div
-        className="marquee-heading-row px-5 sm:px-6 md:px-10 mb-2 max-w-7xl mx-auto w-full"
-        data-fade="true"
-        data-y="20"
-      >
-        <div className="marquee-heading-copy">
-          <span className="marquee-eyebrow">Selected work</span>
-          <h2 className="marquee-heading-title">Out in the world</h2>
+      <div className="relative z-10 flex flex-col gap-4 sm:gap-5 w-full">
+        <div
+          className="marquee-heading-row px-5 sm:px-6 md:px-10 mb-2 max-w-7xl mx-auto w-full"
+          data-fade="true"
+          data-y="20"
+        >
+          <div className="marquee-heading-copy">
+            <span className="marquee-eyebrow">
+              Selected work <span className="marquee-eyebrow__count">· {marqueeProjects.length} live sites</span>
+            </span>
+            <h2 className="marquee-heading-title">
+              Out in the <span className="marquee-heading-outline">world</span>
+            </h2>
+          </div>
+          <div className="marquee-heading-side">
+            <p className="marquee-heading-text">
+              <strong>Real websites</strong> I&apos;ve designed and built, live and running for clients across industries.
+            </p>
+            <div className="marquee-drag-hint" aria-label="Drag the project gallery to explore">
+              <span className="marquee-drag-orb" aria-hidden="true">
+                <i className="marquee-drag-orb__l">←</i>
+                <b>Drag</b>
+                <i className="marquee-drag-orb__r">→</i>
+              </span>
+              <span className="marquee-drag-track" aria-hidden="true">
+                <span className="marquee-drag-dot" />
+              </span>
+              <span className="marquee-drag-caption" aria-hidden="true">to explore</span>
+            </div>
+          </div>
         </div>
-        <div className="marquee-drag-hint" aria-label="Drag the project gallery to explore">
-          <span>Drag to explore</span>
-          <span className="marquee-drag-arrows" aria-hidden="true">← <i>→</i></span>
+        <div className="marquee-band">
+          <MarqueeTrack items={rows[0]} dir={1} />
+          <MarqueeTrack items={rows[1]} dir={-1} />
         </div>
       </div>
-      <MarqueeTrack items={rows[0]} dir={1} />
-      <MarqueeTrack items={rows[1]} dir={-1} />
     </section>
   );
 }

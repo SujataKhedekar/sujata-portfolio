@@ -55,8 +55,8 @@ export default function Archive() {
                     <a
                       key={pill.name}
                       href={pill.href}
-                      target="_blank"
-                      rel="noopener"
+                      target={pill.href.startsWith("/") ? undefined : "_blank"}
+                      rel={pill.href.startsWith("/") ? undefined : "noopener"}
                       className="archive-pill-light"
                     >
                       {pill.name}

@@ -49,29 +49,31 @@ export default function Interactions() {
       cleanups.push(stop);
     });
 
-    /* 3. Hero portrait magnet */
-    const magnetWrapper = document.getElementById("magnet-wrapper");
-    if (magnetWrapper && finePointer) {
-      const magnetItem = magnetWrapper.querySelector(".hero-portrait");
-      const padding = 220,
-        strength = 1.8;
-      const onMove = (e) => {
-        if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-        const rect = magnetWrapper.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2,
-          cy = rect.top + rect.height / 2;
-        const dx = e.clientX - cx,
-          dy = e.clientY - cy;
-        if (Math.abs(dx) < rect.width / 2 + padding && Math.abs(dy) < rect.height / 2 + padding) {
-          magnetItem.style.transition = "transform 0.3s ease-out";
-          magnetItem.style.transform = `translate3d(${dx / strength}px, ${dy / strength}px, 0)`;
-        } else {
-          magnetItem.style.transition = "transform 0.6s ease-in-out";
-          magnetItem.style.transform = "translate3d(0,0,0)";
-        }
-      };
-      onWin("pointermove", onMove, { passive: true });
-    }
+    /* 2b. SVG strokes marked data-draw animate in (CSS) once they enter the viewport */
+    document.querySelectorAll("[data-draw]").forEach((el) => {
+      if (reduceMotion) {
+        el.classList.add("is-drawn");
+        return;
+      }
+      const stop = inView(el, () => el.classList.add("is-drawn"), { amount: 0.6 });
+      cleanups.push(stop);
+    });
+
+    /* 3. Sections marked data-curve-top round their top corners as they rise into view */
+    document.querySelectorAll("[data-curve-top]").forEach((section) => {
+      if (reduceMotion) {
+        section.style.setProperty("--section-curve", "1");
+        return;
+      }
+      const stop = scroll(
+        (progress) => {
+          const t = Math.min(1, progress / 0.55);
+          section.style.setProperty("--section-curve", (1 - Math.pow(1 - t, 3)).toFixed(3));
+        },
+        { target: section, offset: ["start end", "start start"] }
+      );
+      cleanups.push(stop);
+    });
 
     /* 4. About word-by-word incoming reveal, driven by scroll progress through the section */
     const animatedText = document.getElementById("animated-text");
@@ -128,7 +130,16 @@ export default function Interactions() {
     const projectsContainer = document.getElementById("projects-container");
     if (projectCards.length && projectsContainer && !reduceMotion) {
       const starts = Array.from(projectCards).map((c) => c.offsetTop);
+      // Cards are only sticky from 768px up; below that a top offset would push them out of the section.
+      const stickyMq = window.matchMedia("(min-width: 768px)");
       const onScroll = () => {
+        if (!stickyMq.matches) {
+          projectCards.forEach((card) => {
+            card.style.top = "";
+            card.style.transform = "";
+          });
+          return;
+        }
         const containerTop = projectsContainer.getBoundingClientRect().top;
         projectCards.forEach((card, index) => {
           const stickyTop = 96 + index * 28;
@@ -281,7 +292,7 @@ export default function Interactions() {
       onWin("mouseup", onUp);
 
       const targets =
-        "a, button, .marquee-card, .tech-pill, .archive-row, .service-card, .stat-tile, .project-card, .word-shot, .about-decor";
+        "a, button, .marquee-card, .tech-pill, .archive-row, .service-card, .stack2-panel, .stat-tile, .project-card, .word-shot, .about-decor";
       const hoverEls = Array.from(document.querySelectorAll(targets));
       const enter = () => document.body.classList.add("cursor-hover");
       const leave = () => document.body.classList.remove("cursor-hover");
@@ -401,12 +412,12 @@ export default function Interactions() {
           img.draggable = false;
           img.style.cssText = "width:100%;height:100%;object-fit:cover;object-position:top center";
           img.onerror = () => {
-            preview.style.background = "linear-gradient(135deg,#023047,#06141d)";
+            preview.style.background = "linear-gradient(135deg,#202722,#202722)";
             preview.innerHTML = "";
             const tag = document.createElement("span");
             tag.textContent = hostOf(site);
             tag.style.cssText =
-              "position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.7);font-weight:700;text-transform:uppercase;font-size:13px";
+              "position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(247,243,235,0.7);font-weight:700;text-transform:uppercase;font-size:13px";
             preview.appendChild(tag);
           };
           img.src = shot(site);

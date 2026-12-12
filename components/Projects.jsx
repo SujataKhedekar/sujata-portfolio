@@ -1,21 +1,46 @@
 import Shot from "@/components/Shot";
+import { hostOf, shot } from "@/lib/shot";
 import { projects } from "@/lib/data";
 
 export default function Projects() {
   return (
     <section
       id="projects"
-      className="bg-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 w-full relative z-40 pb-20 sm:pb-32 md:pb-5"
+      className="bg-charcoal rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 w-full relative z-40 pb-20 sm:pb-32 md:pb-5"
     >
       <div className="projects-inner pt-14 sm:pt-24 md:pt-24 px-5 sm:px-8 md:px-10">
-        <header className="projects-heading mb-10 sm:mb-16" data-fade="true" data-y="30">
-          <p className="projects-eyebrow">A portfolio shaped by different fields</p>
-          <h2><span className="projects-heading-main">Industries</span><span className="projects-heading-sub">I’ve worked in</span></h2>
+        <header className="projects-heading projects-heading--v2 mb-10 sm:mb-16" data-fade="true" data-y="30">
+          <div className="projects-heading__main">
+            <p className="projects-eyebrow">A portfolio shaped by different fields</p>
+            <h2><span className="projects-heading-main">Industries</span><span className="projects-heading-sub">I’ve worked in</span></h2>
+          </div>
+          {/* Index of industries; each row jumps to its card */}
+          <ol className="projects-index">
+            {projects.map((p) => (
+              <li key={p.num}>
+                <a href={`#industry-${p.num}`}>
+                  <span className="projects-index__top">
+                    <span className="projects-index__num">{p.num}</span>
+                    <span className="projects-index__arrow" aria-hidden="true">↓</span>
+                  </span>
+                  <span className="projects-index__bottom">
+                    <span className="projects-index__title">{p.title}</span>
+                    <span className="projects-index__count">{p.count}</span>
+                  </span>
+                  {p.shots[0] && (
+                    <span className="projects-index__thumb" aria-hidden="true">
+                      <img src={shot(p.shots[0].site)} alt="" loading="lazy" decoding="async" />
+                    </span>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ol>
         </header>
 
         <div className="max-w-6xl mx-auto flex flex-col relative pb-8 md:pb-[20vh]" id="projects-container">
           {projects.map((p) => (
-            <article key={p.num} className="project-card" data-accent={p.accent} data-color={p.color}>
+            <article key={p.num} id={`industry-${p.num}`} className="project-card" data-accent={p.accent} data-color={p.color}>
               <div
                 className="flex flex-col md:flex-row justify-between items-start md:items-center gap-5 w-full shrink-0"
                 data-fade="true"
@@ -33,6 +58,7 @@ export default function Projects() {
                     <h3 className="text-sky font-medium text-xl sm:text-2xl md:text-3xl tracking-wide">
                       {p.title}
                     </h3>
+                    {p.tagline && <span className="text-sm text-grey mt-1">{p.tagline}</span>}
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2 md:gap-2.5 justify-start md:justify-end md:max-w-[55%]">
@@ -41,11 +67,11 @@ export default function Projects() {
                       <a
                         key={pill.name}
                         href={pill.href}
-                        target="_blank"
-                        rel="noopener"
-                        className={`live-btn live-btn--${p.color}`}
+                        target={pill.href.startsWith("/") ? undefined : "_blank"}
+                        rel={pill.href.startsWith("/") ? undefined : "noopener"}
+                        className={`live-btn live-btn--${p.color} project-cta`}
                       >
-                        {pill.name}
+                        {pill.name} <span aria-hidden="true">↗</span>
                       </a>
                     ) : (
                       <span key={pill.name} className={`live-btn-static live-btn-static--${p.color}`}>
@@ -71,7 +97,14 @@ export default function Projects() {
                     href={s.site}
                     target="_blank"
                     rel="noopener"
-                  />
+                  >
+                    <span className="project-shot__bar" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                      <em>{hostOf(s.site)}</em>
+                    </span>
+                  </Shot>
                 ))}
               </div>
             </article>

@@ -1,4 +1,9 @@
 /** @type {import('tailwindcss').Config} */
+
+// Palette colours come from the CSS variables in app/globals.css, so opacity
+// modifiers like bg-burgundy/20 keep working.
+const fromVar = (name) => `rgb(var(--${name}-rgb) / <alpha-value>)`;
+
 module.exports = {
   content: [
     "./app/**/*.{js,jsx}",
@@ -10,13 +15,21 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Five-color brand palette (+ neutral near-black background).
-        background: "#172421",
-        sky: "#F7F4ED",
-        bluegreen: "#93B7A2",
-        deepspace: "#172421",
-        amber: "#F4D35E",
-        orange: "#F26B4F",
+        burgundy: fromVar("burgundy"),
+        ivory: fromVar("ivory"),
+        charcoal: fromVar("charcoal"),
+        coral: fromVar("coral"),
+        beige: fromVar("beige"),
+        grey: fromVar("grey"),
+        // Legacy names used throughout the components, mapped onto the palette.
+        white: fromVar("ivory"),
+        black: fromVar("charcoal"),
+        background: fromVar("charcoal"),
+        sky: fromVar("ivory"),
+        bluegreen: fromVar("grey"),
+        deepspace: fromVar("charcoal"),
+        amber: fromVar("beige"),
+        orange: fromVar("coral"),
       },
       fontFamily: {
         sans: ["var(--font-sans)", "sans-serif"],

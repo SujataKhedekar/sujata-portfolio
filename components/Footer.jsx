@@ -21,27 +21,20 @@ export default function Footer() {
         data-fade="true"
         data-y="20"
       >
-        {/* <div className="inline-flex items-center gap-3 rounded-full border border-bluegreen/30 bg-bluegreen/5 px-4 py-2">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-bluegreen" />
-          </span>
-          <span className="font-bold uppercase tracking-widest text-xs text-white">Available for work</span>
-          <span className="font-medium text-xs tabular-nums text-white/40" id="local-time">
-            --:--:-- IST
-          </span>
-        </div> */}
+       
 
         <NudgeFooterStage />
 
-        <p className="max-w-7xl text-base md:text-lg font-light text-white/60">
-          Available for freelance opportunities and full-time roles.
+        <p className="footer-lede">
+          Have an idea, a brand or a product that needs a home online? I take on freelance projects and full-time
+          roles. Let&apos;s build it together.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4">
           <a
             href={`mailto:${EMAIL}`}
             data-magnetic
-            className="group rounded-full bg-orange text-white font-bold uppercase tracking-widest px-8 md:px-10 py-4 hover:scale-105 transition-transform flex items-center gap-3 shadow-[0_0_30px_rgba(251,133,0,0.3)]"
+            className="group rounded-full bg-coral text-charcoal font-bold uppercase tracking-widest px-8 md:px-10 py-4 hover:scale-105 transition-transform flex items-center gap-3 shadow-[0_0_30px_rgba(233,120,91,0.3)]"
           >
             <span data-magnetic-text className="inline-flex items-center gap-3">
               <Mail className="w-5 h-5" />
@@ -60,7 +53,7 @@ export default function Footer() {
               <span className="email-text font-bold uppercase tracking-tight text-sm md:text-base text-white/80 transition-colors group-hover:text-white">
                 {EMAIL}
               </span>
-              <span className="copy-hint shrink-0 flex items-center gap-1.5 text-white/50 font-bold uppercase tracking-widest text-[10px] border border-white/15 rounded-full px-3 py-1.5 transition-colors group-hover:border-orange group-hover:text-orange">
+              <span className="copy-hint shrink-0 flex items-center gap-1.5 text-white/50 font-bold uppercase tracking-widest text-[10px] border border-white/15 rounded-full px-3 py-1.5 transition-colors group-hover:border-burgundy group-hover:text-burgundy">
                 <Copy className="w-3.5 h-3.5" />
                 <span className="copy-label">Copy</span>
               </span>
@@ -94,11 +87,18 @@ export default function Footer() {
         data-y="18"
         data-delay="0.12"
       >
-        <p className="order-2 md:order-1 text-xs font-medium tracking-wide text-white/40">
+        <p className="order-3 md:order-1 text-xs font-medium tracking-wide text-white/40">
           &copy; 2026 Sujata Khedekar. All Rights Reserved.
         </p>
 
-        <div className="footer-glass-pill order-1 md:order-2 flex items-center gap-2 rounded-full px-6 py-3 cursor-default">
+        <nav className="footer-nav order-2" aria-label="Footer">
+          <a href="#projects">Work</a>
+          <a href="#work">Stack</a>
+          <a href="#about">About</a>
+          <a href={`mailto:${EMAIL}`}>Contact</a>
+        </nav>
+
+        <div className="footer-glass-pill order-1 md:order-3 flex items-center gap-2 rounded-full px-6 py-3 cursor-default">
           <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-white/50">Crafted with</span>
           <span className="footer-heartbeat text-sm md:text-base text-orange">❤</span>
           <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-white/50">by</span>
@@ -107,6 +107,7 @@ export default function Footer() {
 
       </div>
 
+      <div className="footer-giant" aria-hidden="true">Sujata</div>
     </footer>
   );
 }

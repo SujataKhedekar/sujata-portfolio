@@ -1,24 +1,25 @@
 import { EMAIL } from "@/lib/data";
 import KineticNavigation from "@/components/ui/KineticNavigation";
+import HeroCharacter from "@/components/HeroCharacter";
 
 export default function Hero() {
   return (
-    <section id="hero" className="h-screen flex flex-col relative w-full overflow-hidden bg-[#F4D35E] ">
+    <section id="hero" className="h-screen flex flex-col relative w-full overflow-hidden bg-beige ">
 
       {/* Sparkle accents */}
-      <svg className="hero-sparkle absolute top-[16%] left-[6%] w-7 h-7 md:w-9 md:h-9 z-10 pointer-events-none" viewBox="0 0 24 24" fill="#FFB703" aria-hidden="true">
+      <svg className="hero-sparkle absolute top-[16%] left-[6%] w-7 h-7 md:w-9 md:h-9 z-10 pointer-events-none" viewBox="0 0 24 24" fill="#E9785B" aria-hidden="true">
         <path d="M12 0c1 7 4 10 12 12-8 2-11 5-12 12-1-7-4-10-12-12C8 10 11 7 12 0Z" />
       </svg>
-      <svg className="hero-sparkle hero-sparkle--b absolute top-[30%] right-[9%] w-5 h-5 md:w-6 md:h-6 z-10 pointer-events-none hidden sm:block" viewBox="0 0 24 24" fill="#FB8500" aria-hidden="true">
+      <svg className="hero-sparkle hero-sparkle--b absolute top-[30%] right-[9%] w-5 h-5 md:w-6 md:h-6 z-10 pointer-events-none hidden sm:block" viewBox="0 0 24 24" fill="#E9785B" aria-hidden="true">
         <path d="M12 0c1 7 4 10 12 12-8 2-11 5-12 12-1-7-4-10-12-12C8 10 11 7 12 0Z" />
       </svg>
-      <svg className="hero-sparkle hero-sparkle--c absolute bottom-[26%] left-[10%] w-6 h-6 z-10 pointer-events-none hidden md:block" viewBox="0 0 24 24" fill="#FB8500" aria-hidden="true">
+      <svg className="hero-sparkle hero-sparkle--c absolute top-[42%] left-[26%] w-6 h-6 z-10 pointer-events-none hidden md:block" viewBox="0 0 24 24" fill="#E9785B" aria-hidden="true">
         <path d="M12 0c1 7 4 10 12 12-8 2-11 5-12 12-1-7-4-10-12-12C8 10 11 7 12 0Z" />
       </svg>
 
       {/* Rotating seal badge */}
       <div
-        className="absolute right-[4%] top-1/2 -translate-y-1/2 z-20 hidden lg:flex items-center justify-center w-[136px] h-[136px]"
+        className="absolute left-[5%] top-[calc(50%-68px)] z-20 hidden lg:flex items-center justify-center w-[136px] h-[136px]"
         data-fade="true"
         data-y="0"
         data-delay="0.7"
@@ -27,11 +28,11 @@ export default function Hero() {
           <defs>
             <path id="heroSealPath" d="M68,68 m-49,0 a49,49 0 1,1 98,0 a49,49 0 1,1 -98,0" fill="none" />
           </defs>
-          <text fill="#FF712F" fontSize="11" fontWeight="700" letterSpacing="2.4">
+          <text fill="#E9785B" fontSize="11" fontWeight="700" letterSpacing="2.4">
             <textPath href="#heroSealPath" startOffset="0">DESIGN ✦ DEVELOP ✦ INNOVATE ✦ FULL-STACK DEV ✦ </textPath>
           </text>
         </svg>
-        <span className="relative flex items-center justify-center w-14 h-14 rounded-full bg-orange text-white shadow-[0_10px_24px_-8px_rgba(251,133,0,0.7)]">
+        <span className="relative flex items-center justify-center w-14 h-14 rounded-full bg-coral text-charcoal shadow-[0_10px_24px_-8px_rgba(0,0,0,0.45)]">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M7 17 17 7M17 7H8M17 7v9" />
           </svg>
@@ -60,26 +61,22 @@ export default function Hero() {
         data-y="40"
         data-delay="0.15"
       >
-        <h1 className="text-white font-black uppercase tracking-tight leading-none whitespace-nowrap text-[13vw] sm:text-[14vw] md:text-[12vw] lg:text-[14.8vw] drop-shadow-[0_10px_10px_rgba(2,48,71,0.15)]">
+        <h1 className="text-white font-black uppercase tracking-tight leading-none whitespace-nowrap text-[13vw] sm:text-[14vw] md:text-[12vw] lg:text-[14.8vw] drop-shadow-[0_10px_10px_rgba(32,39,34,0.15)]">
           Hi, i&apos;m sujata
         </h1>
       </div>
 
       <div
-        className="absolute left-0 right-0 mx-auto z-10 w-[420px] md:w-[440px] lg:w-[520px] bottom-0 top-auto"
+        className="absolute left-0 right-0 mx-auto md:right-[4%] md:left-auto md:mx-0 z-10 w-[420px] md:w-[48%] lg:w-[44%] md:max-w-[600px] bottom-0 top-auto"
         id="magnet-wrapper"
         data-fade="true"
         data-y="30"
         data-delay="0.6"
       >
-        <img
-          src="/assets/sujata.png"
-          alt="Sujata Khedekar, Full Stack Developer"
-          className="w-full h-auto object-contain hero-portrait origin-bottom"
-        />
+        <HeroCharacter />
       </div>
 
-      <div className="hero-bottom-actions flex justify-between items-center pb-7 sm:pb-8 md:pb-10 px-6 md:px-10 z-20 mt-auto w-full max-w-[96%] mx-auto">
+      <div className="hero-bottom-actions flex justify-between items-center md:flex-col md:items-start md:justify-end md:gap-6 pb-7 sm:pb-8 md:pb-10 px-6 md:px-10 z-20 mt-auto w-full max-w-[96%] md:w-[46%] md:max-w-none mx-auto md:ml-[2%]">
         <p
           className="text-white font-bold uppercase tracking-wide leading-relaxed max-w-[420px] sm:max-w-[320px] md:max-w-[680px] text-[clamp(0.85rem,1.2vw,1.5rem)] text-left"
           data-fade="true"
@@ -91,7 +88,7 @@ export default function Hero() {
           <a
             href={`mailto:${EMAIL}`}
             data-magnetic
-            className="bg-[#E19AF4] border-2 rounded-full text-white font-bold uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base inline-block text-center hover:bg-deepspace transition-colors"
+            className="bg-beige border-2 rounded-full text-white font-bold uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base inline-block text-center hover:bg-deepspace transition-colors"
           >
             <span data-magnetic-text className="inline-block">
               LET'S BUILD
@@ -102,12 +99,12 @@ export default function Hero() {
 
       {/* Scroll cue */}
       <div
-        className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 hidden md:flex flex-col items-center gap-2 pointer-events-none"
+        className="hero-scroll absolute bottom-4 left-1/2 -translate-x-1/2 z-20 hidden md:flex flex-col items-center gap-2 pointer-events-none"
         data-fade="true"
         data-delay="1"
         data-y="0"
       >
-        <span className="text-[#ffffff] text-[10px] font-bold uppercase tracking-[0.3em]">Scroll</span>
+        <span className="text-ivory text-[10px] font-bold uppercase tracking-[0.3em]">Scroll</span>
         <span className="scroll-cue" />
       </div>
     </section>

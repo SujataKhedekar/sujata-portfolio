@@ -1,12 +1,11 @@
-import SectionRail from "@/components/SectionRail";
 import Hero from "@/components/Hero";
 import HelixRibbonHero from "@/components/ui/HelixRibbonHero";
 import Marquee from "@/components/Marquee";
-import Stats from "@/components/Stats";
 import Stack from "@/components/Stack";
 import About from "@/components/About";
 import Projects from "@/components/Projects";
 import Archive from "@/components/Archive";
+import Showcase from "@/components/Showcase";
 import Footer from "@/components/Footer";
 import Interactions from "@/components/Interactions";
 import { ArrowUp } from "lucide-react";
@@ -14,17 +13,16 @@ import { ArrowUp } from "lucide-react";
 export default function Home() {
   return (
     <>
-      <SectionRail />
       <div id="root" className="w-full relative overflow-x-clip">
         <Hero />
         {/* <HelixRibbonHero /> */}
           <About />
         <Marquee />
-      
-        <Stats />
+        {/* Stats now live inside <About /> */}
         <Stack />
         <Projects />
         {/* <Archive /> */}
+        <Showcase />
         <Footer />
       </div>
       <button

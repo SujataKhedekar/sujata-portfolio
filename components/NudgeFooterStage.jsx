@@ -62,7 +62,9 @@ export default function NudgeFooterStage() {
       </div>
       <h2 className="nudge-wordmark">
         Let&apos;s make
-        <span>good things.</span>
+        <span>
+          <em>good</em> things.
+        </span>
       </h2>
     </div>
   );

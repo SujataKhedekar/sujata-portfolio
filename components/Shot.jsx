@@ -37,7 +37,7 @@ export default function Shot({
 
   const errorStyle =
     status === "error"
-      ? { background: "linear-gradient(135deg,#023047,#06141d)" }
+      ? { background: "linear-gradient(135deg,#202722,#202722)" }
       : undefined;
 
   return (
@@ -63,7 +63,7 @@ export default function Shot({
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: "rgba(255,255,255,0.7)",
+            color: "rgba(247,243,235,0.7)",
             fontWeight: 700,
             letterSpacing: ".05em",
             textTransform: "uppercase",
