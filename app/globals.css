@@ -2703,3 +2703,77 @@ a.ind-shot:hover img { transform: scale(1.04); }
     #showcase .about-feature__note--left { left: .75rem; top: .75rem; }
     #showcase .about-feature__note--right { right: .75rem; bottom: .75rem; }
 }
+
+/* Hero alignment: one shared side margin (same as the logo / Menu button) for the name,
+   copy, badge and character; the name is left-aligned at every size */
+#hero { --hero-pad: clamp(1.5rem, 5vw, 4rem); }
+#hero .hero-title { text-align: left; padding-inline: var(--hero-pad); }
+#hero .hero-bottom-actions { margin-left: 0; margin-right: 0; max-width: none; padding-left: var(--hero-pad); padding-right: var(--hero-pad); }
+#hero .hero-seal { left: var(--hero-pad); }
+@media (max-width: 1023px) {
+    #hero .hero-bottom-actions { width: 100%; }
+}
+@media (min-width: 1024px) {
+    #hero #magnet-wrapper { right: var(--hero-pad); }
+    #hero .hero-bottom-actions { width: 50%; }
+}
+@media (max-width: 767px) {
+    #hero .hero-title h1 { padding-inline: 0; }
+}
+/* first sparkle sits just after the left-aligned name instead of behind it */
+#hero .hero-sparkle--a { top: 11%; left: 52%; }
+@media (min-width: 768px) { #hero .hero-sparkle--a { top: 10%; left: 72%; } }
+@media (min-width: 1024px) { #hero .hero-sparkle--a { top: 12%; left: 66%; } }
+
+/* Hero desktop composition: name (two lines) + copy + button as one vertically centred
+   left column; character on the right; seal badge on the column seam; fewer sparkles */
+@media (min-width: 1024px) {
+    #hero .hero-title { margin-top: auto; width: 58%; }
+    #hero .hero-title h1 { white-space: normal; font-size: clamp(4.5rem, 11vw, 11rem); line-height: .86; }
+    #hero .hero-bottom-actions {
+        width: 46%; margin-top: clamp(1.75rem, 3.5vh, 2.75rem); margin-bottom: auto;
+        padding-top: 0; padding-bottom: 0; gap: 1.75rem;
+    }
+    #hero .hero-scroll { display: none; }
+    #hero .hero-sparkle--c { display: none; }
+    #hero .hero-sparkle--a { top: 15%; left: 40%; }
+    #hero .hero-seal { left: 47%; top: auto; bottom: 9%; }
+}
+@media (min-width: 1024px) { #hero .hero-float-slot.left-\[-20\%\] { left: -12%; } }
+@media (min-width: 1024px) and (max-width: 1279px) { #hero .hero-seal { display: none; } }
+
+/* Hero scaling (desktop): image grows with the screen (bounded by width AND height),
+   name size respects short laptop screens, and the left column always clears the nav */
+@media (min-width: 1024px) {
+    #hero { padding-top: 5.5rem; }
+    #hero .hero-title { margin-top: auto; }
+    #hero .hero-title h1 { font-size: clamp(4rem, min(11vw, 17vh), 11rem); }
+    #hero #magnet-wrapper { width: min(46vw, calc(84vh - 2rem), 820px); max-width: none; }
+    #hero .hero-bottom-actions > p { max-width: 40rem; }
+}
+
+/* Hero floating cards: keep them hugging the character so they never reach the copy column */
+@media (min-width: 1024px) {
+    #hero .hero-float-slot.left-\[-20\%\] { left: -6%; }
+    #hero .hero-float-slot.lg\:left-\[-18\%\] { left: -9%; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+    #hero .hero-float-slot.left-\[-20\%\] { display: none; }
+    #hero .hero-float-slot.lg\:left-\[-18\%\] { left: -3%; }
+}
+
+/* CTA row: button + rotating seal side by side (seal shows from 1024px up) */
+#hero .hero-cta-row { display: flex; align-items: center; gap: clamp(1.25rem, 2.5vw, 2rem); }
+#hero .hero-seal { left: auto; top: auto; bottom: auto; }
+@media (min-width: 1024px) and (max-width: 1279px) { #hero .hero-seal { display: flex; } }
+
+/* ---------- hero seal: clickable link ---------- */
+#hero a.hero-seal { cursor: pointer; text-decoration: none; border-radius: 50%; pointer-events: auto; }
+#hero a.hero-seal > span { transition: transform .35s cubic-bezier(.2,.8,.2,1), background-color .3s ease; }
+#hero a.hero-seal svg path { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+#hero a.hero-seal:hover > span,
+#hero a.hero-seal:focus-visible > span { transform: scale(1.12); background-color: var(--ivory); }
+#hero a.hero-seal:hover > span svg,
+#hero a.hero-seal:focus-visible > span svg { transform: rotate(45deg); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+#hero a.hero-seal:hover .hero-badge { animation-duration: 6s; }
+#hero a.hero-seal:focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; }

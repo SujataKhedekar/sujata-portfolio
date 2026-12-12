@@ -7,7 +7,7 @@ export default function Hero() {
     <section id="hero" className="h-screen flex flex-col relative w-full overflow-hidden bg-beige ">
 
       {/* Sparkle accents */}
-      <svg className="hero-sparkle absolute top-[16%] left-[6%] w-7 h-7 md:w-9 md:h-9 z-10 pointer-events-none" viewBox="0 0 24 24" fill="#E9785B" aria-hidden="true">
+      <svg className="hero-sparkle hero-sparkle--a absolute top-[16%] left-[6%] w-7 h-7 md:w-9 md:h-9 z-10 pointer-events-none" viewBox="0 0 24 24" fill="#E9785B" aria-hidden="true">
         <path d="M12 0c1 7 4 10 12 12-8 2-11 5-12 12-1-7-4-10-12-12C8 10 11 7 12 0Z" />
       </svg>
       <svg className="hero-sparkle hero-sparkle--b absolute top-[30%] right-[9%] w-5 h-5 md:w-6 md:h-6 z-10 pointer-events-none hidden sm:block" viewBox="0 0 24 24" fill="#E9785B" aria-hidden="true">
@@ -17,27 +17,6 @@ export default function Hero() {
         <path d="M12 0c1 7 4 10 12 12-8 2-11 5-12 12-1-7-4-10-12-12C8 10 11 7 12 0Z" />
       </svg>
 
-      {/* Rotating seal badge */}
-      <div
-        className="absolute left-[5%] top-[calc(50%-68px)] z-20 hidden lg:flex items-center justify-center w-[136px] h-[136px]"
-        data-fade="true"
-        data-y="0"
-        data-delay="0.7"
-      >
-        <svg viewBox="0 0 136 136" className="hero-badge absolute inset-0 w-full h-full">
-          <defs>
-            <path id="heroSealPath" d="M68,68 m-49,0 a49,49 0 1,1 98,0 a49,49 0 1,1 -98,0" fill="none" />
-          </defs>
-          <text fill="#E9785B" fontSize="11" fontWeight="700" letterSpacing="2.4">
-            <textPath href="#heroSealPath" startOffset="0">DESIGN ✦ DEVELOP ✦ INNOVATE ✦ FULL-STACK DEV ✦ </textPath>
-          </text>
-        </svg>
-        <span className="relative flex items-center justify-center w-14 h-14 rounded-full bg-coral text-charcoal shadow-[0_10px_24px_-8px_rgba(0,0,0,0.45)]">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M7 17 17 7M17 7H8M17 7v9" />
-          </svg>
-        </span>
-      </div>
 
       {/* Floating status tag */}
       {/* <div
@@ -56,12 +35,12 @@ export default function Hero() {
       <KineticNavigation />
 
       <div
-        className="mt-20 sm:mt-24 md:mt-28 w-full overflow-hidden z-20 flex-grow-0 text-center"
+        className="hero-title mt-20 sm:mt-24 md:mt-28 w-full overflow-hidden z-20 flex-grow-0 text-center"
         data-fade="true"
         data-y="40"
         data-delay="0.15"
       >
-        <h1 className="text-white font-black uppercase tracking-tight leading-none whitespace-nowrap text-[13vw] sm:text-[14vw] md:text-[12vw] lg:text-[14.8vw] drop-shadow-[0_10px_10px_rgba(32,39,34,0.15)]">
+        <h1 className="text-white font-black uppercase tracking-tight leading-none whitespace-nowrap text-[13vw] sm:text-[12vw] md:text-[10vw] lg:text-[clamp(4.5rem,9.5vw,10rem)] drop-shadow-[0_10px_10px_rgba(32,39,34,0.15)]">
           Hi, i&apos;m sujata
         </h1>
       </div>
@@ -84,7 +63,7 @@ export default function Hero() {
           data-delay="0.35"
         >
           I TURN IDEAS INTO DIGITAL EXPERIENCES.  <br />  <span className="normal-case font-normal text-[clamp(0.85rem,1.2vw,1.2rem)]  ">I'm a Full Stack Developer passionate about turning creative ideas into powerful digital experiences. I blend clean code, thoughtful design and modern technologies to build websites and applications that look stunning, perform seamlessly and make an impact.  </span>  </p>
-        <div data-fade="true" data-y="20" data-delay="0.5">
+        <div className="hero-cta-row" data-fade="true" data-y="20" data-delay="0.5">
           <a
             href={`mailto:${EMAIL}`}
             data-magnetic
@@ -92,6 +71,27 @@ export default function Hero() {
           >
             <span data-magnetic-text className="inline-block">
               LET'S BUILD
+            </span>
+          </a>
+          {/* Rotating seal badge, travels with the CTA */}
+          <a
+            href="#projects"
+            aria-label="View my work"
+            title="View my work"
+            className="hero-seal relative z-20 hidden lg:flex items-center justify-center w-[124px] h-[124px] shrink-0"
+          >
+            <svg viewBox="0 0 136 136" className="hero-badge absolute inset-0 w-full h-full">
+              <defs>
+                <path id="heroSealPath" d="M68,68 m-49,0 a49,49 0 1,1 98,0 a49,49 0 1,1 -98,0" fill="none" />
+              </defs>
+              <text fill="#E9785B" fontSize="11" fontWeight="700" letterSpacing="1.9">
+                <textPath href="#heroSealPath" startOffset="0">DESIGN ✦ DEVELOP ✦ INNOVATE ✦ BUILD ✦ </textPath>
+              </text>
+            </svg>
+            <span className="relative flex items-center justify-center w-14 h-14 rounded-full bg-coral text-charcoal shadow-[0_10px_24px_-8px_rgba(0,0,0,0.45)]">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M17 7H8M17 7v9" />
+              </svg>
             </span>
           </a>
         </div>
