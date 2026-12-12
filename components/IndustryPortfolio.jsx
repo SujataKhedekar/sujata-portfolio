@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import Shot from "@/components/Shot";
+import IndustryWork from "@/components/IndustryWork";
 import { hostOf } from "@/lib/shot";
 import { EMAIL, industries } from "@/lib/data";
 
@@ -9,6 +10,8 @@ function splitTitle(title) {
   return i === -1 ? [title, ""] : [title.slice(0, i), title.slice(i + 1)];
 }
 
+const BADGE_TEXT = "Let's build yours ✦ Let's build yours ✦ ";
+
 export default function IndustryPortfolio({ slug }) {
   const index = industries.findIndex((item) => item.slug === slug);
   const industry = industries[index];
@@ -16,12 +19,21 @@ export default function IndustryPortfolio({ slug }) {
   const next = industries[(index + 1) % industries.length];
   const [lead, rest] = splitTitle(industry.title);
   const total = industry.sites.length + industry.more;
-  const live = industry.sites.filter((s) => s.url).length;
+  const liveSites = industry.sites.filter((s) => s.url);
+  const fan = liveSites.slice(0, 3);
+  const categories = [...new Set(industry.sites.map((s) => s.category))];
+  const ticker = [...categories, ...categories];
+  const moreHref = `mailto:${EMAIL}?subject=${encodeURIComponent(`${industry.title} projects`)}`;
 
   return (
     <main className="ind-page">
       {/* Hero */}
       <header className="ind-hero">
+        <span className="ind-hero__bignum" aria-hidden="true">
+          {industry.num}
+        </span>
+        <span className="ind-hero__orb" aria-hidden="true" />
+
         <nav className="ind-topbar" aria-label="Breadcrumb">
           <a href="/" className="ind-logo">
             SK<span>✦</span>
@@ -33,102 +45,91 @@ export default function IndustryPortfolio({ slug }) {
 
         <div className="ind-hero__inner">
           <div className="ind-hero__main">
-            <p className="ind-eyebrow">
+            <p className="ind-eyebrow ind-rise" style={{ "--d": "0ms" }}>
+              <span className="ind-eyebrow__dot" aria-hidden="true" />
               Industry {industry.num} <span>· {total} projects</span>
             </p>
             <h1 className="ind-title">
-              {lead} {rest && <span className="ind-title__outline">{rest}</span>}
+              <span className="ind-title__line ind-rise" style={{ "--d": "80ms" }}>
+                {lead}
+              </span>
+              {rest && (
+                <span className="ind-title__line ind-title__outline ind-rise" style={{ "--d": "160ms" }}>
+                  {rest}
+                </span>
+              )}
             </h1>
-            <p className="ind-tagline">{industry.tagline}</p>
-          </div>
-          <div className="ind-hero__aside">
-            <p className="ind-intro">{industry.intro}</p>
-            <dl className="ind-stats">
+            <p className="ind-tagline ind-rise" style={{ "--d": "240ms" }}>
+              {industry.tagline}
+            </p>
+            <p className="ind-intro ind-rise" style={{ "--d": "320ms" }}>
+              {industry.intro}
+            </p>
+            <dl className="ind-stats ind-rise" style={{ "--d": "400ms" }}>
               <div>
                 <dt>Projects</dt>
-                <dd>{total}</dd>
+                <dd>{String(total).padStart(2, "0")}</dd>
               </div>
               <div>
-                <dt>Live sites shown</dt>
-                <dd>{live}</dd>
+                <dt>Live sites</dt>
+                <dd>{String(liveSites.length).padStart(2, "0")}</dd>
+              </div>
+              <div>
+                <dt>Sectors</dt>
+                <dd>{String(categories.length).padStart(2, "0")}</dd>
               </div>
             </dl>
           </div>
-        </div>
-      </header>
 
-      {/* Sites */}
-      <section className="ind-work" aria-label={`${industry.title} websites`}>
-        <div className="ind-grid">
-          {industry.sites.map((site, i) => (
-            <article key={site.name} className={`ind-card${i === 0 ? " ind-card--feature" : ""}`}>
-              {site.url ? (
-                <Shot as="a" className="ind-shot" site={site.url} alt={`${site.name} website`} href={site.url} target="_blank" rel="noopener">
-                  <span className="ind-shot__bar" aria-hidden="true">
+          {fan.length > 0 && (
+            <div className="ind-fan" aria-hidden="true">
+              {fan.map((site, i) => (
+                <Shot key={site.url} className={`ind-fan__card ind-fan__card--${i}`} site={site.url}>
+                  <span className="ind-fan__bar">
                     <i />
                     <i />
                     <i />
                     <em>{hostOf(site.url)}</em>
                   </span>
                 </Shot>
-              ) : (
-                <div className="ind-shot ind-shot--private">
-                  <span className="ind-shot__bar" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                    <em>private project</em>
-                  </span>
-                  <span className="ind-shot__monogram" aria-hidden="true">
-                    {site.name
-                      .split(" ")
-                      .map((w) => w[0])
-                      .join("")
-                      .slice(0, 2)}
-                  </span>
-                </div>
-              )}
-              <div className="ind-card__meta">
-                <span className="ind-card__num">{String(i + 1).padStart(2, "0")}</span>
-                <div className="ind-card__text">
-                  <h2>{site.name}</h2>
-                  <p>{site.category}</p>
-                </div>
-                {site.url ? (
-                  <a className="ind-card__visit" href={site.url} target="_blank" rel="noopener">
-                    Visit <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                ) : (
-                  <span className="ind-card__tag">Case study on request</span>
-                )}
-              </div>
-            </article>
-          ))}
-
-          {industry.more > 0 && (
-            <a className="ind-more" href={`mailto:${EMAIL}?subject=${encodeURIComponent(`${industry.title} projects`)}`}>
-              <span className="ind-more__count">+{industry.more}</span>
-              <span className="ind-more__text">
-                more {industry.title.toLowerCase()} projects
-                <small>Ask me for the full list and case studies</small>
+              ))}
+              <span className="ind-fan__sticker">
+                {liveSites.length}
+                <small>live</small>
               </span>
-              <ArrowUpRight className="ind-more__icon" aria-hidden="true" />
-            </a>
+            </div>
           )}
         </div>
-      </section>
+      </header>
+
+      {/* Category ticker */}
+      <div className="ind-ticker" aria-hidden="true">
+        <div className="ind-ticker__track">
+          {[0, 1].map((k) => (
+            <span key={k} className="ind-ticker__group">
+              {ticker.map((c, i) => (
+                <span key={`${c}-${i}`}>
+                  {c} <b>✦</b>
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <IndustryWork sites={industry.sites} more={industry.more} title={industry.title} moreHref={moreHref} />
 
       {/* Prev / next industry */}
       <nav className="ind-pager" aria-label="Other industries">
         <a href={prev.href} className="ind-pager__link">
           <span className="ind-pager__dir">
-            <ArrowLeft size={16} aria-hidden="true" /> Previous
+            <ArrowLeft size={16} aria-hidden="true" /> Previous · {prev.num}
           </span>
           <span className="ind-pager__title">{prev.title}</span>
         </a>
         <a href={next.href} className="ind-pager__link ind-pager__link--next">
           <span className="ind-pager__dir">
-            Next <ArrowRight size={16} aria-hidden="true" />
+            Next · {next.num} <ArrowRight size={16} aria-hidden="true" />
           </span>
           <span className="ind-pager__title">{next.title}</span>
         </a>
@@ -136,11 +137,27 @@ export default function IndustryPortfolio({ slug }) {
 
       {/* Contact */}
       <section className="ind-cta">
-        <h2>
-          Need a site like these? <span>Let&apos;s talk.</span>
-        </h2>
-        <a className="ind-cta__btn" href={`mailto:${EMAIL}`}>
-          <Mail size={18} aria-hidden="true" /> {EMAIL}
+        <div className="ind-cta__copy">
+          <p className="ind-kicker ind-kicker--light">Have a project in mind?</p>
+          <h2>
+            Need a site like these? <span>Let&apos;s talk.</span>
+          </h2>
+          <a className="ind-cta__btn" href={`mailto:${EMAIL}`}>
+            <Mail size={18} aria-hidden="true" /> {EMAIL}
+          </a>
+        </div>
+        <a className="ind-cta__badge" href={`mailto:${EMAIL}`} aria-label={`Email ${EMAIL}`}>
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <path id="ind-badge-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+            </defs>
+            <text>
+              <textPath href="#ind-badge-circle">{BADGE_TEXT}</textPath>
+            </text>
+          </svg>
+          <span className="ind-cta__badge-core">
+            <ArrowUpRight size={34} aria-hidden="true" />
+          </span>
         </a>
       </section>
     </main>
