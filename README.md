@@ -49,3 +49,4 @@ public/
   are safelisted in the Tailwind config.
 - Section content is data-driven — edit `lib/data.js` to update projects, pills,
   links, or copy without touching markup.
+# codeplatte-New
